@@ -1,0 +1,16 @@
+{
+  "name": "pseudoku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pseudoku, a Sudoku generator and solver in a Lumon macrodata refinement terminal.",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "brand": "node scripts/brand/brand.ts"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}
