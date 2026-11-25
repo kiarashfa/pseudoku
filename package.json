@@ -8,9 +8,12 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "brand": "node scripts/brand/brand.ts"
+    "brand": "node scripts/brand/brand.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "playwright-core": "^1.64.1"
+    "playwright-core": "^1.64.1",
+    "prettier": "3.9.10"
   }
 }
