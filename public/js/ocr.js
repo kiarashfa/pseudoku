@@ -13,9 +13,18 @@ import { $, toast, SudokuEngine, Store, Sound, Corporate, Interstitial } from '.
 import { Console } from './sudoku.js';
 
 export const OpticalIntake = (function () {
-  /* ---- CDN sources (loaded on the client, never server-side) ---- */
-  const OPENCV_SRC = 'https://docs.opencv.org/4.9.0/opencv.js';
-  const TESS_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  /* ---- self-hosted sources in public/vendor (loaded on the client, on first use) ----
+     Resolved against this module so they work under any base path. Tesseract
+     gets absolute URLs because its worker runs from a blob: URL. */
+  const vendorURL = (p) => new URL('../vendor/' + p, import.meta.url).href;
+  const OPENCV_SRC = vendorURL('opencv/4.9.0/opencv.js');
+  const TESS_SRC = vendorURL('tesseract.js/5.1.1/tesseract.min.js');
+  const TESS_PATHS = {
+    workerPath: vendorURL('tesseract.js/5.1.1/worker.min.js'),
+    // a directory: Tesseract picks the SIMD or non-SIMD LSTM core build itself
+    corePath: vendorURL('tesseract.js-core/5.1.1/'),
+    langPath: vendorURL('tesseract.js-data-eng/1.0.0/4.0.0_best_int'),
+  };
 
   /* ---- module state ---- */
   let modalEl = null;
@@ -299,6 +308,7 @@ export const OpticalIntake = (function () {
     // Tesseract 5 worker API
     tessWorker = await window.Tesseract.createWorker('eng', 1, {
       // keep quiet; no logger spam
+      ...TESS_PATHS,
     });
     await tessWorker.setParameters({
       tessedit_char_whitelist: '123456789',

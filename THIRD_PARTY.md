@@ -4,14 +4,17 @@ Pseudoku includes or relies on the third-party material listed here. Each item s
 
 ## Software
 
-These libraries are loaded in the browser from public CDNs, each on demand and pinned to an exact version.
+These libraries are bundled with the site in `public/vendor/`, one folder per library and exact version, with the library's license file next to its files. The site loads each one on demand from its own host, so no feature requests a third-party server. The files are the unmodified upstream builds: OpenCV.js is the build published at docs.opencv.org, canvas-confetti is the minified build that jsDelivr generates from the package's `dist/confetti.browser.js`, and the others come from their npm packages.
 
 | Name | Used for | License |
 | --- | --- | --- |
-| [OpenCV.js](https://opencv.org/) 4.9.0 | Finding the puzzle grid in a photo (from docs.opencv.org) | Apache-2.0 |
-| [Tesseract.js](https://github.com/naptha/tesseract.js) 5.1.1 | Reading the digits in the browser (from jsDelivr); it also loads its worker, the [tesseract.js-core](https://github.com/naptha/tesseract.js-core) WebAssembly build and the English language data from CDNs | Apache-2.0 |
+| [OpenCV.js](https://opencv.org/) 4.9.0 | Finding the puzzle grid in a photo | Apache-2.0 |
+| [Tesseract.js](https://github.com/naptha/tesseract.js) 5.1.1 | Reading the digits in the browser (main script and worker) | Apache-2.0 |
+| [tesseract.js-core](https://github.com/naptha/tesseract.js-core) 5.1.1 | The Tesseract OCR engine compiled to WebAssembly (LSTM builds with and without SIMD) | Apache-2.0 |
 | [canvas-confetti](https://github.com/catdad/canvas-confetti) 1.9.3 | The waffle party animation | ISC |
 | [jsPDF](https://github.com/parallax/jsPDF) 2.5.1 | The Refinement Report PDF | MIT |
+
+The Tesseract.js builds include regenerator-runtime (MIT), buffer (MIT), ieee754 (BSD-3-Clause) and zlib.js (MIT). Their notices ship next to the builds in `tesseract.min.js.LICENSE.txt` and `worker.min.js.LICENSE.txt`, and their license texts are below.
 
 ## Fonts
 
@@ -27,6 +30,7 @@ The fonts are self-hosted in `public/fonts/` (latin subsets), so the site makes 
 | Name | Used for | Terms |
 | --- | --- | --- |
 | Google Analytics 4 | Visit statistics | [Google Analytics Terms of Service](https://marketingplatform.google.com/about/analytics/terms/us/) |
+| [Tesseract English language data](https://github.com/naptha/tessdata) (`@tesseract.js-data/eng` 1.0.0, `4.0.0_best_int`) | The English model Tesseract.js reads digits with, an integerized build of [tessdata_best](https://github.com/tesseract-ocr/tessdata_best), bundled in `public/vendor/` | Apache-2.0 |
 
 ## Media
 
@@ -146,9 +150,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </details>
 
 <details>
-<summary>Apache License 2.0</summary>
+<summary>Apache License 2.0 (OpenCV.js, Tesseract.js, tesseract.js-core, Tesseract English language data)</summary>
 
 ```
+OpenCV.js:
+Copyright (C) 2000-2022, Intel Corporation, all rights reserved.
+Copyright (C) 2009-2011, Willow Garage Inc., all rights reserved.
+Copyright (C) 2009-2016, NVIDIA Corporation, all rights reserved.
+Copyright (C) 2010-2013, Advanced Micro Devices, Inc., all rights reserved.
+Copyright (C) 2015-2023, OpenCV Foundation, all rights reserved.
+Copyright (C) 2008-2016, Itseez Inc., all rights reserved.
+Copyright (C) 2019-2023, Xperience AI, all rights reserved.
+Copyright (C) 2019-2022, Shenzhen Institute of Artificial Intelligence and Robotics for Society, all rights reserved.
+Copyright (C) 2022-2023, Southern University of Science And Technology, all rights reserved.
+
+Third party copyrights are property of their respective owners.
+
+Tesseract.js, tesseract.js-core and the Tesseract English language data
+are distributed under the same license, without a separate copyright line.
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -355,7 +375,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </details>
 
 <details>
-<summary>ISC License</summary>
+<summary>ISC License (canvas-confetti)</summary>
 
 ```
 ISC License
@@ -378,11 +398,21 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 </details>
 
 <details>
-<summary>MIT License</summary>
+<summary>MIT License (jsPDF; regenerator-runtime, buffer and zlib.js inside Tesseract.js)</summary>
 
 ```
+jsPDF:
 Copyright (c) 2010-2021 James Hall, https://github.com/MrRio/jsPDF
 (c) 2015-2021 yWorks GmbH, https://www.yworks.com/
+
+regenerator-runtime:
+Copyright (c) 2014-present, Facebook, Inc.
+
+buffer:
+Copyright (c) Feross Aboukhadijeh, and other contributors.
+
+zlib.js:
+Copyright (c) 2012 imaya
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -402,6 +432,25 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+</details>
+
+<details>
+<summary>BSD 3-Clause License (ieee754 inside Tesseract.js)</summary>
+
+```
+Copyright 2008 Fair Oaks Labs, Inc.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 </details>

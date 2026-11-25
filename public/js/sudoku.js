@@ -739,7 +739,10 @@ export const WaffleParty = (function () {
         return resolve();
       }
       const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+      s.src = new URL(
+        '../vendor/canvas-confetti/1.9.3/confetti.browser.min.js',
+        import.meta.url,
+      ).href;
       s.onload = () => {
         confettiLoaded = true;
         resolve();
@@ -943,7 +946,7 @@ export const RefinementReport = (function () {
     return new Promise((resolve) => {
       if (window.jspdf && window.jspdf.jsPDF) return resolve(true);
       const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.src = new URL('../vendor/jspdf/2.5.1/jspdf.umd.min.js', import.meta.url).href;
       s.onload = () => resolve(true);
       s.onerror = () => resolve(false);
       document.head.appendChild(s);

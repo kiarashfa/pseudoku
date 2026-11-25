@@ -7,3 +7,8 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.wasm binary
+*.gz binary
+*.traineddata binary
+# vendored third-party files must stay byte-identical to upstream: no eol conversion
+public/vendor/** -text
