@@ -22,6 +22,8 @@ Under the hood, it is plain HTML, CSS and JavaScript, with no framework. The gen
 
 The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
 
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 > [!NOTE]
 > This is an unofficial fan project, not affiliated with or endorsed by Apple TV+ or the creators of Severance. Titles, characters and the scenes they recall belong to their owners.
 
