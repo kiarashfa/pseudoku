@@ -51,7 +51,9 @@
       name="twitter:image:alt"
       content="The Lumon Industries globe mark beside the word PSEUDOKU and the line Please refine every number, on a dark blue background."
     />
-    <script async src="js/analytics.js"></script>
+    <!-- Cookie bar: Google Analytics loads only after the visitor accepts -->
+    <script src="measurement-id.js"></script>
+    <script src="consent.js" defer></script>
     <!-- END managed head -->
   </head>
   <body>
@@ -690,7 +692,43 @@
                   >
                   ·
                   <a href="mailto:kiarashfa@gmail.com">kiarashfa@gmail.com</a>
+                  ·
+                  <button type="button" class="about-link-btn" data-consent-open>
+                    cookie settings
+                  </button>
                 </p>
+
+                <section id="privacy" class="about-privacy" aria-label="Privacy">
+                  <p>// PRIVACY //</p>
+
+                  <p>
+                    Pseudoku has no server and no accounts. Your puzzles, progress and registered
+                    name stay in this browser, and photos you import are read on your device, never
+                    uploaded.
+                  </p>
+
+                  <p>
+                    <span class="about-lead">Analytics.</span> If you accept analytics in the cookie
+                    bar, Google Analytics counts visits to this site: the page, which part of the
+                    world you visit from and your browser type. It never receives your puzzles,
+                    progress, name or photos, and if you decline it is not loaded at all. One answer
+                    covers every project on kiarashfa.github.io. You can change it at any time:
+                    <button type="button" class="about-link-btn" data-consent-open>
+                      Cookie settings</button
+                    >.
+                  </p>
+
+                  <p>
+                    Questions about privacy? Open an issue on
+                    <a
+                      href="https://github.com/kiarashfa/pseudoku/issues"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub</a
+                    >
+                    or write to <a href="mailto:kiarashfa@gmail.com">kiarashfa@gmail.com</a>.
+                  </p>
+                </section>
 
                 <p>// DISCLAIMER //</p>
 

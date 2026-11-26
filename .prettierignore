@@ -19,3 +19,6 @@ LICENSE
 # vendored or minified
 *.min.*
 public/vendor
+
+# generated cookie bar code
+public/consent.js

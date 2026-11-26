@@ -2603,6 +2603,31 @@ body.hatch {
   border-bottom-color: var(--cyan);
   text-shadow: 0 0 8px rgba(207, 232, 245, 0.4);
 }
+/* privacy block: same rhythm as the prose column it sits in */
+.about-privacy {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  scroll-margin-top: clamp(8px, 2vh, 24px);
+}
+/* in-prose text button (Cookie settings), styled like the inline links */
+.about-link-btn {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--cyan-deep);
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--cyan);
+  transition:
+    color 0.22s var(--ease),
+    border-color 0.22s var(--ease);
+}
+.about-link-btn:hover {
+  color: var(--glow);
+  border-bottom-color: var(--cyan);
+  text-shadow: 0 0 8px rgba(207, 232, 245, 0.4);
+}
 /* support links — bordered terminal chips, kin to .btn */
 .about-support {
   display: flex;

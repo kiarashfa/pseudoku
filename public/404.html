@@ -271,6 +271,22 @@
         filter: drop-shadow(0 0 4px rgba(127, 223, 255, 0.45));
       }
 
+      /* Cookie settings: a quiet text control under the main action */
+      .settings {
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line-strong);
+        padding: 2px 0;
+        font-family: var(--mono);
+        font-size: clamp(9px, 1.1vw, 11px);
+        letter-spacing: 0.2em;
+        color: var(--text-dim);
+        transition: color 0.2s var(--ease);
+      }
+      .settings:hover {
+        color: var(--cyan);
+      }
+
       .foot {
         position: relative;
         z-index: 2;
@@ -356,7 +372,9 @@
       name="twitter:image:alt"
       content="The Lumon Industries globe mark beside the word PSEUDOKU and the line Please refine every number, on a dark blue background."
     />
-    <script async src="/pseudoku/js/analytics.js"></script>
+    <!-- Cookie bar: Google Analytics loads only after the visitor accepts -->
+    <script src="/pseudoku/measurement-id.js"></script>
+    <script src="/pseudoku/consent.js" defer></script>
     <!-- END managed head -->
   </head>
   <body>
@@ -440,6 +458,8 @@
           </svg>
           RETURN TO INTAKE
         </a>
+
+        <button type="button" class="settings" data-consent-open>COOKIE SETTINGS</button>
       </div>
 
       <div class="foot">
@@ -469,6 +489,16 @@
         if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           setInterval(set, 2600);
         }
+      })();
+
+      // The privacy section lives on the main page's About screen: send
+      // #privacy there (the cookie bar's Privacy link points at it).
+      (function () {
+        function toPrivacy() {
+          if (location.hash === '#privacy') location.replace('/pseudoku/#privacy');
+        }
+        window.addEventListener('hashchange', toPrivacy);
+        toPrivacy();
       })();
     </script>
   </body>

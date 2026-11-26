@@ -18,6 +18,7 @@
 import {
   CATECHISMS,
   TEMPERS,
+  STORE_KEY,
   $,
   $$,
   fmtTime,
@@ -379,9 +380,43 @@ const App = (function () {
     }, 450);
   }
 
+  /* #privacy (the cookie bar's Privacy link) opens About at its privacy
+     section, from whichever screen is showing, without the usual fade. */
+  function goPrivacy() {
+    const about = $('#screen-about');
+    if (about.hidden) {
+      if (!$('#screen-console').hidden) {
+        if (Console.isEditing && Console.isEditing()) Console.cancelEdit();
+        Corporate.stopIdle();
+      }
+      if (!$('#screen-floor').hidden) RefinementFloor.stop();
+      Field.stop();
+      $$('.screen').forEach((screen) => {
+        if (screen === about) return;
+        screen.classList.remove('screen--active');
+        screen.hidden = true;
+      });
+      about.hidden = false;
+      void about.offsetWidth;
+      about.classList.add('screen--active');
+      Store.set({ screen: 'about' });
+      Fit.apply();
+    }
+    requestAnimationFrame(() => {
+      const target = $('#privacy');
+      const body = about.querySelector('.about-body');
+      if (!target || !body) return;
+      body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    });
+  }
+
   function goAboutBack() {
     const intake = $('#screen-intake'),
       about = $('#screen-about');
+    // #privacy points at About; drop it so a reload lands on the intake
+    if (location.hash === '#privacy') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
     about.classList.remove('screen--active');
     setTimeout(() => {
       about.hidden = true;
@@ -749,8 +784,10 @@ const App = (function () {
     }
     function doReset() {
       Sound.ok && Sound.ok();
+      // Only this app's record: the cookie answer and other projects on the
+      // same origin keep their own keys.
       try {
-        localStorage.clear();
+        localStorage.removeItem(STORE_KEY);
       } catch (e) {}
       window.location.reload();
     }
@@ -905,6 +942,19 @@ const App = (function () {
 
     // fit whichever screen ended up active (resume path or default intake)
     Fit.apply();
+
+    // #privacy opens About at its privacy section (on load and on change);
+    // a second click on the Privacy link fires no hashchange, so catch it too
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#privacy') goPrivacy();
+    });
+    document.addEventListener('click', (e) => {
+      const link = e.target instanceof Element && e.target.closest('a[href="#privacy"]');
+      if (!link || location.hash !== '#privacy') return;
+      e.preventDefault();
+      goPrivacy();
+    });
+    if (location.hash === '#privacy') goPrivacy();
   }
 
   return { init, goConsole, goIntake, goFloor, goFloorBack, goAbout, goAboutBack };
