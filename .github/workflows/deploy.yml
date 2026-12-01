@@ -7,27 +7,30 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Let an in-flight deploy finish rather than cancelling it, so Pages is never
-# left serving a half-published build.
+# One deployment at a time. A running deploy finishes, so Pages is never left half-published.
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Deploy
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v5
+
+      # The site has no build step: public/ is the web root and is served as it is.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
+          include-hidden-files: true
+
       - id: deployment
         uses: actions/deploy-pages@v5
