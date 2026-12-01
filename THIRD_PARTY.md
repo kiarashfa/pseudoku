@@ -38,6 +38,10 @@ The fonts are self-hosted in `public/fonts/` (latin subsets), so the site makes 
 
 The video clip `public/files/video.mp4`, played during the waffle party, is a scene from Apple TV+'s Severance (2022 to present). The site's About page credits Severance (Dan Erickson), Ben Stiller and the Severance production team, Apple TV+, and Lumon Industries and the Macrodata Refinement department.
 
+The sound effects (`public/soundfx/*.ogg`) are taken from Severance.
+
+The favicon (`public/favicon/favicon.ico`) is original work by the author.
+
 Pseudoku is an unofficial fan tribute. It is not affiliated with, endorsed by, sponsored by, approved by, or associated with Apple TV+, Fifth Season, Red Hour Productions, or the creators of Severance. All trademarks, characters and copyrighted material belong to their respective owners, and no license to this material is granted.
 
 ### Icons
