@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="globe"><ellipse cx="500" cy="300" rx="420" ry="220"/></clipPath>
+    <mask id="word"><rect width="1000" height="600" fill="#fff"/><rect x="180" y="225" width="640" height="150" fill="#000"/></mask>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#0d1f2e"/>
+  <g transform="translate(16 16) scale(.031) translate(-500 -300)" fill="none" stroke="#7fdfff" stroke-width="20">
+    <g clip-path="url(#globe)" mask="url(#word)">
+      <line x1="0" y1="180" x2="1000" y2="180"/>
+      <line x1="0" y1="420" x2="1000" y2="420"/>
+      <ellipse cx="500" cy="300" rx="140" ry="220"/>
+      <ellipse cx="500" cy="300" rx="280" ry="220"/>
+    </g>
+    <ellipse cx="500" cy="300" rx="420" ry="220"/>
+    <g fill="#7fdfff" stroke="none" fill-rule="evenodd">
+      <path d="M190 245v110h90v-28h-62v-82z"/>
+      <path d="M305 245v82a28 28 0 0 0 28 28h49a28 28 0 0 0 28-28v-82h-28v82h-49v-82z"/>
+      <path d="M430 245v110h28v-70l28 45h8l28-45v70h28V245h-28l-32 51-32-51z"/>
+      <path d="M600 245h55a30 30 0 0 1 30 30v50a30 30 0 0 1-30 30h-55a30 30 0 0 1-30-30v-50a30 30 0 0 1 30-30zM627.5 278q-14 27-14 32a14 14 0 0 0 28 0q0-5-14-32z"/>
+      <path d="M705 245v110h28v-70l49 70h28V245h-28v70l-49-70z"/>
+    </g>
+  </g>
+</svg>

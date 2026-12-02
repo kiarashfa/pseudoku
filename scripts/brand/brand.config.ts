@@ -17,7 +17,7 @@ export default {
   primary: '#78d8f8',
   secondary: '#2a6fb0',
   // The icon tile shown on the card.
-  icon: 'public/favicon/icon-512.png',
+  icon: 'public/icon-512.png',
   bodyFont: 'Archivo',
   fonts: [
     { family: 'Archivo', file: 'scripts/brand/fonts/archivo-700-normal.woff', weight: 700 },
