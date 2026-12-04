@@ -5,10 +5,11 @@
   "description": "Pseudoku, a Sudoku generator and solver in a Lumon macrodata refinement terminal.",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=26"
   },
   "scripts": {
     "brand": "node scripts/brand/brand.ts",
+    "check": "npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
