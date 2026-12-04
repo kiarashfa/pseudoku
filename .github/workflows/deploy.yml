@@ -26,6 +26,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Browser tests
+        run: npm run test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: tests/e2e/.report/
+          retention-days: 7
+
       # The site has no build step: public/ is the web root and is served as it is.
       - uses: actions/upload-pages-artifact@v5
         with:
