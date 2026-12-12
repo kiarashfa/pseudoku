@@ -9,10 +9,12 @@
   },
   "scripts": {
     "brand": "node scripts/brand/brand.ts",
-    "check": "npm run format:check",
+    "check": "npm run check:sitemap && npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "build:sitemap": "node scripts/make-sitemap.mjs public",
+    "check:sitemap": "node scripts/make-sitemap.mjs public --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
